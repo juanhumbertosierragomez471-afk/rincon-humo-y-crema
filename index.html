@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rincón de Humo y Crema | Café de Especialidad</title>
+  <meta name="description" content="Rincón de Humo y Crema - El aroma que detiene el tiempo. Café de especialidad, bebidas frías, repostería artesanal y desayunos en Fonseca, La Guajira." />
+
+  <!-- Tipografías artesanales y limpias (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       PALETA DE COLORES Y VARIABLES
+    ========================================= */
+    :root {
+      --espresso: #3B261D;
+      --espresso-dark: #2A1A13;
+      --crema: #F4ECE4;
+      --crema-light: #FBF7F3;
+      --caramelo: #C68B59;
+      --caramelo-hover: #B07746;
+      --carbon: #221F1D;
+      --texto-suave: #5C524C;
+      --borde-suave: rgba(59, 38, 29, 0.12);
+      --sombra-suave: 0 10px 30px rgba(59, 38, 29, 0.08);
+      --radio: 16px;
+      --transicion: all 0.3s ease;
+    }
+
+    /* =========================================
+       ESTILOS BASE
+    ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crema);
+      color: var(--carbon);
+      line-height: 1.65;
+      overflow-x: hidden;
+      /* Textura artesanal sutil */
+      background-image: radial-gradient(rgba(59, 38, 29, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--espresso);
+      line-height: 1.2;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--caramelo);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--texto-suave);
+      font-size: 1rem;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transicion);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--espresso);
+      color: var(--crema-light);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--caramelo);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(198, 139, 89, 0.35);
+    }
+
+    .btn-outline-light {
+      border-color: rgba(244, 236, 228, 0.75);
+      color: var(--crema-light);
+      background: rgba(34, 31, 29, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--crema-light);
+      color: var(--espresso);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       NAVEGACIÓN
+    ========================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: var(--transicion);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(244, 236, 228, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      box-shadow: 0 4px 20px rgba(59, 38, 29, 0.08);
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--crema-light);
+      transition: var(--transicion);
+    }
+
+    .navbar.scrolled .brand {
+      color: var(--espresso);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--caramelo);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      transition: var(--transicion);
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: var(--espresso);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--caramelo);
+      transition: var(--transicion);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 10px 20px !important;
+      background-color: var(--caramelo);
+      color: #fff !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--caramelo-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--crema-light);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .navbar.scrolled .menu-toggle {
+      color: var(--espresso);
+    }
+
+    /* =========================================
+       HERO / INICIO
+    ========================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 120px 0 80px;
+      /* FOTO DE FONDO PRINCIPAL: Reemplaza la URL por tu foto favorita del local o café */
+      background:
+        linear-gradient(120deg, rgba(34, 31, 29, 0.82) 0%, rgba(59, 38, 29, 0.65) 60%, rgba(34, 31, 29, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      color: var(--crema-light);
+    }
+
+    .hero-content {
+      max-width: 680px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: rgba(198, 139, 89, 0.2);
+      border: 1px solid rgba(198, 139, 89, 0.55);
+      color: #F2D2B6;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      color: var(--crema-light);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      color: #E8C5A5;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(244, 236, 228, 0.88);
+      margin-bottom: 34px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-btn-warm {
+      background-color: var(--caramelo);
+      color: #fff;
+    }
+
+    .hero-btn-warm:hover {
+      background-color: var(--caramelo-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(198, 139, 89, 0.4);
+    }
+
+    /* =========================================
+       HISTORIA
+    ========================================= */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .story-media {
+      position: relative;
+    }
+
+    .story-img-main {
+      width: 100%;
+      height: 490px;
+      object-fit: cover;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .story-card-float {
+      position: absolute;
+      bottom: -24px;
+      right: -20px;
+      background-color: var(--espresso);
+      color: var(--crema-light);
+      padding: 22px 26px;
+      border-radius: var(--radio);
+      box-shadow: 0 14px 30px rgba(34, 31, 29, 0.25);
+      border: 1px solid rgba(198, 139, 89, 0.4);
+      max-width: 240px;
+    }
+
+    .story-card-float strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--caramelo);
+      margin-bottom: 4px;
+    }
+
+    .story-card-float span {
+      font-size: 0.85rem;
+      color: rgba(244, 236, 228, 0.85);
+    }
+
+    .story-text h2 {
+      font-size: clamp(2rem, 3.6vw, 2.7rem);
+      margin-bottom: 20px;
+    }
+
+    .story-text p {
+      color: var(--texto-suave);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    .story-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--borde-suave);
+    }
+
+    .pillar {
+      background: var(--crema-light);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--borde-suave);
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      color: var(--espresso);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .pillar-sub {
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+    }
+
+    /* =========================================
+       MENÚ INTERACTIVO
+    ========================================= */
+    .menu-section {
+      background-color: var(--crema-light);
+      border-top: 1px solid var(--borde-suave);
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .menu-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 42px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1.5px solid var(--borde-suave);
+      background-color: var(--crema);
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transicion);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--caramelo);
+      color: var(--caramelo-hover);
+    }
+
+    .filter-btn.active {
+      background-color: var(--espresso);
+      color: var(--crema-light);
+      border-color: var(--espresso);
+      box-shadow: 0 6px 16px rgba(59, 38, 29, 0.18);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .menu-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde-suave);
+      border-radius: var(--radio);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transicion);
+      box-shadow: 0 4px 15px rgba(59, 38, 29, 0.04);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(198, 139, 89, 0.55);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .menu-card.hidden {
+      display: none;
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-cat-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--caramelo);
+      margin-bottom: 6px;
+    }
+
+    .menu-card h3 {
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+
+    .menu-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--caramelo);
+      white-space: nowrap;
+      background: rgba(198, 139, 89, 0.12);
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .menu-desc {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+    }
+
+    .menu-order-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--espresso);
+      padding-top: 12px;
+      border-top: 1px dashed var(--borde-suave);
+      transition: var(--transicion);
+    }
+
+    .menu-order-link:hover {
+      color: var(--caramelo);
+    }
+
+    /* =========================================
+       GALERÍA
+    ========================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radio);
+      overflow: hidden;
+      height: 270px;
+      cursor: pointer;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(34, 31, 29, 0.82) 0%, rgba(34, 31, 29, 0) 55%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      color: var(--crema-light);
+      opacity: 0.92;
+      transition: var(--transicion);
+    }
+
+    .gallery-caption span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 18, 0.92);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-content img {
+      max-height: 80vh;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: var(--crema);
+      margin-top: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -46px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       CONTACTO Y MAPA
+    ========================================= */
+    .contact-section {
+      background-color: var(--crema-light);
+      border-top: 1px solid var(--borde-suave);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: #FFFFFF;
+      border-radius: var(--radio);
+      padding: 36px;
+      border: 1px solid var(--borde-suave);
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(198, 139, 89, 0.14);
+      color: var(--caramelo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .contact-item p, .contact-item a {
+      font-size: 0.93rem;
+      color: var(--texto-suave);
+    }
+
+    .contact-item a:hover {
+      color: var(--caramelo);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--borde-suave);
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 50px;
+      background-color: var(--crema);
+      color: var(--espresso);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--borde-suave);
+      transition: var(--transicion);
+    }
+
+    .social-pill:hover {
+      background-color: var(--espresso);
+      color: var(--crema-light);
+    }
+
+    .map-wrapper {
+      border-radius: var(--radio);
+      overflow: hidden;
+      border: 1px solid var(--borde-suave);
+      box-shadow: var(--sombra-suave);
+      min-height: 420px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: 0;
+      display: block;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background-color: var(--carbon);
+      color: rgba(244, 236, 228, 0.78);
+      padding: 56px 0 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(244, 236, 228, 0.12);
+    }
+
+    .footer-brand h3 {
+      color: var(--crema-light);
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-brand p {
+      font-style: italic;
+      color: var(--caramelo);
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--caramelo);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: rgba(244, 236, 228, 0.55);
+    }
+
+    /* =========================================
+       BOTÓN FLOTANTE DE WHATSAPP
+    ========================================= */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #25D366;
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: var(--transicion);
+    }
+
+    .whatsapp-float:hover {
+      background-color: #1EBE5D;
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    /* =========================================
+       ANIMACIÓN DE APARICIÓN SUAVE
+    ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       RESPONSIVE (MÓVIL Y TABLET)
+    ========================================= */
+    @media (max-width: 960px) {
+      .story-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card-float {
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background-color: var(--crema-light);
+        flex-direction: column;
+        gap: 18px;
+        padding: 28px 20px;
+        box-shadow: 0 14px 30px rgba(59, 38, 29, 0.15);
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transicion);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        color: var(--espresso);
+        font-size: 1.05rem;
+      }
+
+      .story-pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item.wide {
+        grid-column: span 1;
+      }
+
+      .whatsapp-float span {
+        display: none;
+      }
+
+      .whatsapp-float {
+        padding: 15px;
+        border-radius: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       BARRA DE NAVEGACIÓN
+  ========================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        Rincón de Humo y Crema
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#historia">Nuestra Historia</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li>
+            <a class="nav-cta" target="_blank" rel="noopener"
+               href="https://wa.me/573007702130?text=Hola%2C%20quiero%20hacer%20un%20pedido%20o%20consultar%20disponibilidad%20en%20Rinc%C3%B3n%20de%20Humo%20y%20Crema">
+              Pedir ahora
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================
+       INICIO / HERO
+  ========================================= -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">Café de Especialidad • Repostería Artesanal</span>
+        <h1>Rincón de Humo y Crema</h1>
+        <p class="hero-slogan">“El aroma que detiene el tiempo”</p>
+        <p class="hero-desc">
+          Un refugio cálido donde cada taza se prepara con granos colombianos seleccionados, espuma sedosa y horneados frescos del día.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn hero-btn-warm">Explorar el Menú</a>
+          <a href="https://wa.me/573007702130?text=Hola%2C%20quiero%20hacer%20un%20pedido%20o%20consultar%20disponibilidad%20en%20Rinc%C3%B3n%20de%20Humo%20y%20Crema"
+             target="_blank" rel="noopener" class="btn btn-outline-light">
+            Pedir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       HISTORIA DE LA CAFETERÍA
+  ========================================= -->
+  <section class="section" id="historia">
+    <div class="container">
+      <div class="story-grid reveal">
+        <div class="story-media">
+          <!-- REEMPLAZAR FOTO: Cambia el enlace 'src' por una foto real de tu barra o barista -->
+          <img
+            src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80"
+            alt="Preparación artesanal de café en Rincón de Humo y Crema"
+            class="story-img-main"
+          />
+          <div class="story-card-float">
+            <strong>100% Origen</strong>
+            <span>Granos colombianos recién molidos para resaltar cada nota aromática.</span>
+          </div>
+        </div>
+
+        <div class="story-text">
+          <span class="section-tag">Nuestra Historia</span>
+          <h2>Nacimos para convertir una pausa diaria en un ritual</h2>
+          <p>
+            En <strong>Rincón de Humo y Crema</strong> creemos que el buen café no tiene prisa. Nuestro espacio nació del deseo de unir la calidez de una conversación sin reloj con el oficio artesanal de la cafetería de especialidad.
+          </p>
+          <p>
+            Trabajamos con granos seleccionados de tueste medio que conservan notas dulces a panela, cacao y frutos secos. Cada bebida se complementa con panadería horneada a diario y recetas pensadas para reconfortar desde la primera hora de la mañana hasta el atardecer.
+          </p>
+
+          <div class="story-pillars">
+            <div class="pillar">
+              <div class="pillar-title">Tueste Fresco</div>
+              <div class="pillar-sub">Extracción cuidada en cada espresso y filtrado.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Horno Artesanal</div>
+              <div class="pillar-sub">Croissants, tortas y galletas hechos cada día.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Espacio Acogedor</div>
+              <div class="pillar-sub">Ideal para charlar, leer o trabajar a tu ritmo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       MENÚ INTERACTIVO
+  ========================================= -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Nuestra Carta</span>
+        <h2>Sabores hechos con calma</h2>
+        <p>Filtra por categoría y haz tu pedido directamente por WhatsApp. Precios en pesos colombianos (COP).</p>
+      </div>
+
+      <!-- Botones de filtro -->
+      <div class="menu-filters reveal" role="tablist" aria-label="Filtrar menú por categoría">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="calientes">Calientes</button>
+        <button class="filter-btn" data-filter="frios">Fríos</button>
+        <button class="filter-btn" data-filter="reposteria">Repostería</button>
+        <button class="filter-btn" data-filter="desayunos">Desayunos</button>
+      </div>
+
+      <!-- Contenedor donde se renderizan los productos desde JavaScript (más fácil de editar abajo) -->
+      <div class="menu-grid reveal" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       GALERÍA DE FOTOS
+  ========================================= -->
+  <section class="section" id="galeria">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Galería</span>
+        <h2>Un vistazo a nuestro rincón</h2>
+        <p>Toca cualquier fotografía para verla en grande. Arte latte, repostería recién salida del horno y nuestro ambiente.</p>
+      </div>
+
+      <!-- REEMPLAZAR FOTOS DE GALERÍA: Cambia cada atributo 'src' por las fotos de tu cafetería -->
+      <div class="gallery-grid reveal">
+        <div class="gallery-item wide" data-caption="Crema sedosa y arte latte en cada taza">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80" alt="Arte latte artesanal" />
+          <div class="gallery-caption"><span>Crema sedosa y arte latte</span></div>
+        </div>
+
+        <div class="gallery-item" data-caption="Croissants y panadería recién horneada">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Croissants de mantequilla" />
+          <div class="gallery-caption"><span>Horneado diario</span></div>
+        </div>
+
+        <div class="gallery-item" data-caption="Bebidas frías refrescantes de café">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Iced latte y bebidas frías" />
+          <div class="gallery-caption"><span>Especialidades frías</span></div>
+        </div>
+
+        <div class="gallery-item" data-caption="Postres artesanales para acompañar tu café">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Torta de chocolate húmedo" />
+          <div class="gallery-caption"><span>Repostería de la casa</span></div>
+        </div>
+
+        <div class="gallery-item" data-caption="Desayunos frescos y nutritivos">
+          <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80" alt="Tostada con aguacate y huevo" />
+          <div class="gallery-caption"><span>Desayunos artesanales</span></div>
+        </div>
+
+        <div class="gallery-item wide" data-caption="Un ambiente cálido pensado para detener el tiempo">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" alt="Interior acogedor de cafetería" />
+          <div class="gallery-caption"><span>Nuestro ambiente acogedor</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visor Lightbox para Galería -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- =========================================
+       CONTACTO Y UBICACIÓN
+  ========================================= -->
+  <section class="section contact-section" id="contacto">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Visítanos</span>
+        <h2>Te esperamos con el café recién hecho</h2>
+        <p>Escríbenos para domicilios, reservas o consultas de disponibilidad.</p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <div class="contact-list">
+            <!-- EDITAR DIRECCIÓN -->
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Dirección</h4>
+                <p>Calle 12 # 10-45, Barrio Centro, Fonseca, La Guajira</p>
+              </div>
+            </div>
+
+            <!-- EDITAR HORARIOS -->
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <h4>Horarios de Atención</h4>
+                <p><strong>Lunes a viernes:</strong> 7:00 a.m. – 8:00 p.m.</p>
+                <p><strong>Sábados, domingos y festivos:</strong> 8:00 a.m. – 9:00 p.m.</p>
+              </div>
+            </div>
+
+            <!-- WHATSAPP / TELÉFONO -->
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <h4>WhatsApp y Pedidos</h4>
+                <p>
+                  <a href="https://wa.me/573007702130?text=Hola%2C%20quiero%20hacer%20un%20pedido%20o%20consultar%20disponibilidad%20en%20Rinc%C3%B3n%20de%20Humo%20y%20Crema" target="_blank" rel="noopener">
+                    +57 300 770 2130
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- REDES SOCIALES (Actualiza los enlaces href si tu URL exacta cambia) -->
+          <div>
+            <p style="font-size:0.85rem; color: var(--texto-suave); margin-bottom: 10px;">Síguenos en redes sociales:</p>
+            <div class="social-row">
+              <a class="social-pill" href="https://instagram.com/rincondehumoycrema" target="_blank" rel="noopener">
+                Instagram · @rincondehumoycrema
+              </a>
+              <a class="social-pill" href="https://tiktok.com/@rincondehumoycrema" target="_blank" rel="noopener">
+                TikTok · @rincondehumoycrema
+              </a>
+              <a class="social-pill" href="https://facebook.com" target="_blank" rel="noopener">
+                Facebook · Rincón de Humo y Crema
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAPA INCRUSTADO: Para tu ubicación exacta, en Google Maps ve a Compartir > Incorporar un mapa y reemplaza el 'src' -->
+        <div class="map-wrapper">
+          <iframe
+            title="Ubicación de Rincón de Humo y Crema en Fonseca, La Guajira"
+            src="https://maps.google.com/maps?q=Fonseca,%20La%20Guajira,%20Colombia&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       PIE DE PÁGINA
+  ========================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Rincón de Humo y Crema</h3>
+          <p>“El aroma que detiene el tiempo”</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#historia">Historia</a>
+          <a href="#menu">Menú</a>
+          <a href="#galeria">Galería</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Rincón de Humo y Crema. Todos los derechos reservados.</span>
+        <span>Fonseca, La Guajira · Colombia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       BOTÓN FLOTANTE DE WHATSAPP
+  ========================================= -->
+  <a
+    href="https://wa.me/573007702130?text=Hola%2C%20quiero%20hacer%20un%20pedido%20o%20consultar%20disponibilidad%20en%20Rinc%C3%B3n%20de%20Humo%20y%20Crema"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contactar por WhatsApp a Rincón de Humo y Crema"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.85-9.91 9.85Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+    <span>Pedir por WhatsApp</span>
+  </a>
+
+  <!-- =========================================
+       JAVASCRIPT (MENÚ, FILTROS, GALERÍA Y UI)
+  ========================================= -->
+  <script>
+    /* -----------------------------------------
+       1. DATOS DEL MENÚ (EDITA AQUÍ TUS PRECIOS Y PRODUCTOS)
+    ----------------------------------------- */
+    const WHATSAPP_NUMBER = "573007702130";
+
+    const menuItems = [
+      // CAFÉ DE ESPECIALIDAD (CALIENTES)
+      {
+        nombre: "Espresso doble",
+        categoria: "calientes",
+        etiqueta: "Café de Especialidad",
+        precio: "$5.000",
+        descripcion: "Extracción intensa y equilibrada con crema dorada y aroma profundo."
+      },
+      {
+        nombre: "Americano de la casa",
+        categoria: "calientes",
+        etiqueta: "Café de Especialidad",
+        precio: "$4.500",
+        descripcion: "Espresso diluido en agua caliente filtrada; suave, limpio y reconfortante."
+      },
+      {
+        nombre: "Cappuccino artesanal",
+        categoria: "calientes",
+        etiqueta: "Café de Especialidad",
+        precio: "$7.000",
+        descripcion: "Espresso de la casa coronado con leche vaporizada y espuma sedosa."
+      },
+      {
+        nombre: "Latte cremoso",
+        categoria: "calientes",
+        etiqueta: "Café de Especialidad",
+        precio: "$8.000", // <-- EDITAR PRECIO REAL
+        descripcion: "Disponible clásico, con notas de vainilla o caramelo tostado."
+      },
+      {
+        nombre: "Mocaccino con cacao",
+        categoria: "calientes",
+        etiqueta: "Café de Especialidad",
+        precio: "$8.500",
+        descripcion: "Fusión perfecta de espresso, chocolate con cacao artesanal y leche cremosa."
+      },
+
+      // BEBIDAS FRÍAS
+      {
+        nombre: "Iced Latte de vainilla",
+        categoria: "frios",
+        etiqueta: "Bebidas Frías",
+        precio: "$9.000",
+        descripcion: "Espresso sobre hielo, leche fría cremosa y toque dulce de vainilla."
+      },
+      {
+        nombre: "Frappé de café y crema",
+        categoria: "frios",
+        etiqueta: "Bebidas Frías",
+        precio: "$11.500", // <-- EDITAR PRECIO REAL
+        descripcion: "Bebida fría batida con café de especialidad, crema chantilly y salsa suave."
+      },
+      {
+        nombre: "Cold Brew cítrico",
+        categoria: "frios",
+        etiqueta: "Bebidas Frías",
+        precio: "$9.500",
+        descripcion: "Extracción en frío de larga maceración con refrescantes notas cítricas."
+      },
+      {
+        nombre: "Granizado de café con arequipe",
+        categoria: "frios",
+        etiqueta: "Bebidas Frías",
+        precio: "$12.000",
+        descripcion: "Granizado cremoso de café colombiano remolinado con arequipe artesanal."
+      },
+
+      // REPOSTERÍA Y PANADERÍA
+      {
+        nombre: "Croissant de mantequilla",
+        categoria: "reposteria",
+        etiqueta: "Repostería y Panadería",
+        precio: "$6.000",
+        descripcion: "Recién horneado, hojaldrado, dorado y crujiente por fuera."
+      },
+      {
+        nombre: "Torta de zanahoria o chocolate húmedo",
+        categoria: "reposteria",
+        etiqueta: "Repostería y Panadería",
+        precio: "$9.000",
+        descripcion: "Porción generosa de repostería artesanal; pregunta por el sabor del día."
+      },
+      {
+        nombre: "Galleta artesanal con chispas de chocolate",
+        categoria: "reposteria",
+        etiqueta: "Repostería y Panadería",
+        precio: "$4.500",
+        descripcion: "Bordes dorados, centro suave y abundantes trozos de chocolate semiamargo."
+      },
+      {
+        nombre: "Brownie con helado",
+        categoria: "reposteria",
+        etiqueta: "Repostería y Panadería",
+        precio: "$10.000",
+        descripcion: "Brownie tibio de cacao intenso acompañado de una bola de helado de vainilla."
+      },
+
+      // DESAYUNOS Y SÁNDWICHES
+      {
+        nombre: "Sándwich especial de la casa",
+        categoria: "desayunos",
+        etiqueta: "Desayunos y Sándwiches",
+        precio: "$15.000", // <-- EDITAR PRECIO REAL
+        descripcion: "Jamón serrano o pavo, queso fundido y vegetales frescos en pan artesanal."
+      },
+      {
+        nombre: "Tostada con aguacate y huevo pochado",
+        categoria: "desayunos",
+        etiqueta: "Desayunos y Sándwiches",
+        precio: "$12.000",
+        descripcion: "Pan de masa madre tostado con crema de aguacate, huevo pochado y especias."
+      },
+      {
+        nombre: "Combo Mañanero",
+        categoria: "desayunos",
+        etiqueta: "Desayunos y Sándwiches",
+        precio: "$9.500",
+        descripcion: "El dúo clásico para empezar bien el día: café americano + croissant recién horneado."
+      }
+    ];
+
+    /* -----------------------------------------
+       2. RENDERIZAR MENÚ Y FILTROS
+    ----------------------------------------- */
+    const menuGrid = document.getElementById("menuGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderMenu(filter = "todos") {
+      menuGrid.innerHTML = "";
+      const filtered = filter === "todos"
+        ? menuItems
+        : menuItems.filter(item => item.categoria === filter);
+
+      filtered.forEach(item => {
+        const waMessage = encodeURIComponent(
+          `Hola, quiero pedir "${item.nombre}" (${item.precio}) en Rincón de Humo y Crema.`
+        );
+        const card = document.createElement("article");
+        card.className = "menu-card";
+        card.innerHTML = `
+          <div>
+            <span class="menu-cat-label">${item.etiqueta}</span>
+            <div class="menu-card-top">
+              <h3>${item.nombre}</h3>
+              <span class="menu-price">${item.precio}</span>
+            </div>
+            <p class="menu-desc" style="margin-top: 8px;">${item.descripcion}</p>
+          </div>
+          <a class="menu-order-link" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}">
+            Pedir por WhatsApp →
+          </a>
+        `;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    renderMenu("todos");
+
+    /* -----------------------------------------
+       3. NAVBAR SCROLL Y MENÚ MÓVIL
+    ----------------------------------------- */
+    const navbar = document.getElementById("navbar");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    /* -----------------------------------------
+       4. LIGHTBOX PARA GALERÍA
+    ----------------------------------------- */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = item.dataset.caption || "";
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* -----------------------------------------
+       5. ANIMACIÓN AL HACER SCROLL + AÑO ACTUAL
+    ----------------------------------------- */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
